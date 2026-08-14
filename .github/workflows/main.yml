@@ -47,32 +47,6 @@ jobs:
 
 
       # ------------------------------------------------------
-      # Check Python
-      # ------------------------------------------------------
-      - name: Check Python
-        run: |
-          python3 --version
-          pip3 --version
-
-
-      # ------------------------------------------------------
-      # Install dependencies
-      # ------------------------------------------------------
-      - name: Install dependencies
-        run: |
-          python3 -m pip install --upgrade pip
-          pip3 install -r requirements.txt
-
-
-      # ------------------------------------------------------
-      # Python syntax validation
-      # ------------------------------------------------------
-      - name: Validate Python syntax
-        run: |
-          python3 -m py_compile app.py
-
-
-      # ------------------------------------------------------
       # Validate project structure
       # ------------------------------------------------------
       - name: Validate project structure

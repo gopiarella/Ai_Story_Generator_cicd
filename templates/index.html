@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Sequel Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.462.0/lucide.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Hero Section -->
+        <div id="heroSection" class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Craft Epic Story</h1>
+                <p class="hero-description">
+                    Transform your stories into cinematic sequels with AI-powered creativity. 
+                    Perfect for writers, creators, and storytelling enthusiasts.
+                </p>
+                
+                <!-- Features -->
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i data-lucide="book-open" class="feature-icon"></i>
+                        <h3>Smart Continuation</h3>
+                        <p>AI analyzes your story's tone, characters, and plot to create seamless sequels</p>
+                    </div>
+                    <div class="feature-card">
+                        <i data-lucide="users" class="feature-icon"></i>
+                        <h3>Character Consistency</h3>
+                        <p>Maintains character roles and relationships for authentic storytelling</p>
+                    </div>
+                    <div class="feature-card">
+                        <i data-lucide="target" class="feature-icon"></i>
+                        <h3>Custom Length</h3>
+                        <p>Generate sequels from flash fiction to novella chapters</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Story Form -->
+        <div id="storyForm" class="story-form-container">
+            <div class="form-card">
+                <div class="form-header">
+                    <i data-lucide="pen-tool" class="form-icon"></i>
+                    <h2 class="form-title">Story Generator</h2>
+                    <p class="form-description">Transform your story into an epic sequel with AI-powered creativity</p>
+                </div>
+                
+                <form id="sequelForm" class="sequel-form">
+
+                    <!-- Story Length Structure -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i data-lucide="hash" class="label-icon"></i>
+                            Story Length
+                        </label>
+                        
+                        <!-- Number of Chapters -->
+                        <div class="form-subgroup">
+                            <label class="form-sublabel">Number of Chapters</label>
+                            <select id="numChapters" class="form-select" required>
+                                <option value="">Select chapters</option>
+                                <option value="1">1 Chapter</option>
+                                <option value="2">2 Chapters</option>
+                                <option value="3">3 Chapters</option>
+                                <option value="4">4 Chapters</option>
+                                <option value="5">5 Chapters</option>
+                                <option value="6">6 Chapters</option>
+                                <option value="7">7 Chapters</option>
+                                <option value="8">8 Chapters</option>
+                                <option value="9">9 Chapters</option>
+                                <option value="10">10 Chapters</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Number of Passages per Chapter -->
+                        <div class="form-subgroup">
+                            <label class="form-sublabel">Passages per Chapter</label>
+                            <select id="passagesPerChapter" class="form-select" required>
+                                <option value="">Select passages</option>
+                                <option value="1">1 Passage</option>
+                                <option value="2">2 Passages</option>
+                                <option value="3">3 Passages</option>
+                                <option value="4">4 Passages</option>
+                                <option value="5">5 Passages</option>
+                                <option value="6">6 Passages</option>
+                                <option value="7">7 Passages</option>
+                                <option value="8">8 Passages</option>
+                                <option value="9">9 Passages</option>
+                                <option value="10">10 Passages</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Words per Passage -->
+                        <div class="form-subgroup">
+                            <label class="form-sublabel">Words per Passage</label>
+                            <select id="wordsPerPassage" class="form-select" required>
+                                <option value="">Select word count</option>
+                                <option value="50">50 words</option>
+                                <option value="100">100 words</option>
+                                <option value="150">150 words</option>
+                                <option value="200">200 words</option>
+                                <option value="250">250 words</option>
+                                <option value="300">300 words</option>
+                                <option value="400">400 words</option>
+                                <option value="500">500 words</option>
+                                <option value="750">750 words</option>
+                                <option value="1000">1000 words</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Genre -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i data-lucide="pen-tool" class="label-icon"></i>
+                            Genre & Tone
+                        </label>
+                        <select id="genre" class="form-select" required>
+                            <option value="">Select genre and tone</option>
+                            <option value="Mythological Sci-Fi">Mythological Sci-Fi</option>
+                            <option value="Dystopian Fantasy">Dystopian Fantasy</option>
+                            <option value="Epic Adventure">Epic Adventure</option>
+                            <option value="Space Opera">Space Opera</option>
+                            <option value="Urban Fantasy">Urban Fantasy</option>
+                            <option value="Historical Fiction">Historical Fiction</option>
+                            <option value="Mystery Thriller">Mystery Thriller</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Comedy">Comedy</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Custom">Custom</option>
+                        </select>
+                    </div>
+
+                    <!-- Characters -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i data-lucide="users" class="label-icon"></i>
+                            Main Characters
+                        </label>
+                        <input 
+                            type="text" 
+                            id="characters" 
+                            placeholder="e.g., Kalki (hero), Ahalya (tech-priestess), Parashurama (mentor)..."
+                            class="form-input"
+                            required
+                        >
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="generateBtn" class="generate-btn">
+                        <i data-lucide="sparkles" class="btn-icon"></i>
+                        Generate Epic Story
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Story Display -->
+        <div id="storyDisplay" class="story-display hidden">
+            <!-- Story Header -->
+            <div class="story-header">
+                <div class="story-info">
+                    <h2 id="storyTitle" class="story-title"></h2>
+                    <div class="story-meta">
+                        <span class="meta-item">
+                            <i data-lucide="book-open" class="meta-icon"></i>
+                            <span id="storyWordCount"></span> words
+                        </span>
+                        <span class="meta-divider">•</span>
+                        <span id="readTime"></span> min read
+                        <span class="meta-divider">•</span>
+                        <span id="storyGenre" class="genre-badge"></span>
+                    </div>
+                </div>
+                <div class="story-actions-header">
+                    <button id="likeBtn" class="like-btn">
+                        <i data-lucide="heart" class="heart-icon"></i>
+                    </button>
+                    <button id="voiceBtn" class="voice-btn">
+                        <i data-lucide="volume-2" class="voice-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Story Content -->
+            <div class="story-content-card">
+                <div id="storyContent" class="story-content"></div>
+            </div>
+
+            <!-- Character Info -->
+            <div class="character-info-card">
+                <h3 class="character-title">
+                    <i data-lucide="star" class="character-icon"></i>
+                    Featured Characters
+                </h3>
+                <p id="storyCharacters" class="character-text"></p>
+            </div>
+
+            <!-- Like/Dislike Question -->
+            <div id="likeQuestion" class="like-question">
+                <h3>How do you like this story?</h3>
+                <div class="like-buttons">
+                    <button id="likeStoryBtn" class="like-story-btn">
+                        <i data-lucide="thumbs-up" class="btn-icon"></i>
+                        I like it!
+                    </button>
+                    <button id="dislikeStoryBtn" class="dislike-story-btn">
+                        <i data-lucide="thumbs-down" class="btn-icon"></i>
+                        Regenerate
+                    </button>
+                </div>
+            </div>
+
+            <!-- Download Options (shown after like) -->
+            <div id="downloadOptions" class="download-options hidden">
+                <h3>Download your story</h3>
+                <div class="download-buttons">
+                    <button onclick="downloadStory('pdf')" class="download-btn">
+                        <i data-lucide="file-image" class="btn-icon"></i>
+                        PDF
+                    </button>
+                    <button onclick="downloadStory('txt')" class="download-btn">
+                        <i data-lucide="file-text" class="btn-icon"></i>
+                        TXT
+                    </button>
+                    <button onclick="downloadStory('docx')" class="download-btn">
+                        <i data-lucide="download" class="btn-icon"></i>
+                        DOCX
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons (shown after dislike) -->
+            <div id="actionButtons" class="action-buttons hidden">
+                <button id="regenerateBtn" class="regenerate-btn">
+                    <i data-lucide="refresh-cw" class="btn-icon"></i>
+                    Regenerate Story
+                </button>
+                <button id="editBtn" class="edit-btn">
+                    <i data-lucide="edit-3" class="btn-icon"></i>
+                    Edit Parameters
+                </button>
+            </div>
+        </div>
+
+        <!-- AI Story Chat Interface -->
+        <div id="storyChat" class="story-chat-container">
+            <div class="chat-card">
+                <div class="chat-header">
+                    <i data-lucide="message-circle" class="chat-icon"></i>
+                    <h2 class="chat-title">AI Story Assistant</h2>
+                    <p class="chat-description">Upload stories, generate sequels, or create new content</p>
+                </div>
+                
+                <!-- Chat Messages -->
+                <div id="chatMessages" class="chat-messages">
+                    <div class="chat-message assistant-message">
+                        <div class="message-avatar">
+                            <i data-lucide="bot" class="avatar-icon"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Hi! I can help you with stories:</p>
+                           
+                           
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- File Upload Area -->
+                <div class="chat-file-upload">
+                    <input type="file" id="chatFileInput" class="file-input-hidden" accept=".txt,.pdf,.docx">
+                    <button type="button" id="uploadBtn" class="upload-btn">
+                        <i data-lucide="paperclip" class="btn-icon"></i>
+                        Attach File
+                    </button>
+                    <span id="uploadedFileName" class="uploaded-file-name hidden"></span>
+                </div>
+                
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <textarea 
+                            id="chatInput" 
+                            placeholder="Type your request... (e.g., 'Generate a sequel to this story', 'Create a new fantasy adventure', 'Continue this story with a plot twist')"
+                            class="chat-input"
+                            rows="3"
+                        ></textarea>
+                        <button type="button" id="sendBtn" class="send-btn">
+                            <i data-lucide="send" class="btn-icon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Crafting Your Epic Story...</h3>
+                <p>Please wait while AI generates your story</p>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+</body>
+</html>
